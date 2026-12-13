@@ -1,0 +1,160 @@
+[
+  {
+    "action": "issue",
+    "body": {
+      "clause": "A",
+      "scope": "all",
+      "after_hours": 4,
+      "until_hours": 48,
+      "tags": [
+        "衣物",
+        "延误"
+      ],
+      "wording": "定额补贴说明",
+      "current": true
+    },
+    "expect": {
+      "scope": "all"
+    }
+  },
+  {
+    "action": "issue",
+    "body": {
+      "clause": "B",
+      "scope": "domestic",
+      "after_hours": 6,
+      "until_hours": 36,
+      "tags": [
+        "衣物",
+        "延误",
+        "发票"
+      ],
+      "wording": "凭票垫付说明",
+      "current": true
+    },
+    "expect": {
+      "after_hours": 6
+    }
+  },
+  {
+    "action": "ask",
+    "body": {
+      "question": "q",
+      "route": "domestic",
+      "hours": 8,
+      "terms": [
+        "衣物",
+        "延误"
+      ]
+    },
+    "expect": {
+      "hours": 8
+    }
+  },
+  {
+    "action": "lookup",
+    "body": {
+      "answer": "a",
+      "question": "q"
+    },
+    "expect": {
+      "ranked": [
+        "A",
+        "B"
+      ]
+    }
+  },
+  {
+    "action": "adjudicate",
+    "body": {
+      "verdict": "v",
+      "answer": "a",
+      "correct": "B",
+      "excluded": [
+        "B"
+      ],
+      "reason": "重复"
+    },
+    "error": "conflicting_feedback"
+  },
+  {
+    "action": "adjudicate",
+    "body": {
+      "verdict": "v",
+      "answer": "a",
+      "correct": "B",
+      "excluded": [
+        "A"
+      ],
+      "reason": "已核验垫付发票"
+    },
+    "expect": {
+      "correct": "B"
+    }
+  },
+  {
+    "action": "mine",
+    "body": {
+      "verdict": "v"
+    },
+    "expect": {
+      "negative": "A",
+      "positive": "B"
+    }
+  },
+  {
+    "action": "mine",
+    "body": {
+      "verdict": "v"
+    },
+    "error": "unreviewed_or_used"
+  },
+  {
+    "action": "lookup",
+    "body": {
+      "answer": "b",
+      "question": "q"
+    },
+    "expect": {
+      "ranked": [
+        "B",
+        "A"
+      ],
+      "applied": [
+        "v"
+      ]
+    }
+  },
+  {
+    "action": "issue",
+    "body": {
+      "clause": "B",
+      "scope": "domestic",
+      "after_hours": 12,
+      "until_hours": 36,
+      "tags": [
+        "衣物",
+        "延误",
+        "发票"
+      ],
+      "wording": "新版起赔时间",
+      "current": true
+    },
+    "expect": {
+      "after_hours": 12
+    }
+  },
+  {
+    "action": "lookup",
+    "body": {
+      "answer": "c",
+      "question": "q"
+    },
+    "expect": {
+      "ranked": [
+        "A"
+      ],
+      "applied": []
+    }
+  }
+]
